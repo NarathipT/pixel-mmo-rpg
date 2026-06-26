@@ -1,0 +1,79 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS characters (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  appearance TEXT NOT NULL,
+  level INTEGER NOT NULL DEFAULT 1,
+  experience INTEGER NOT NULL DEFAULT 0,
+  stat_points INTEGER NOT NULL DEFAULT 0,
+  current_zone TEXT NOT NULL DEFAULT 'village-hub',
+  x INTEGER NOT NULL DEFAULT 160,
+  y INTEGER NOT NULL DEFAULT 160,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(account_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS character_stats (
+  character_id INTEGER PRIMARY KEY REFERENCES characters(id) ON DELETE CASCADE,
+  str INTEGER NOT NULL,
+  vit INTEGER NOT NULL,
+  agi INTEGER NOT NULL,
+  dex INTEGER NOT NULL,
+  int INTEGER NOT NULL,
+  wis INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS character_masteries (
+  character_id INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+  mastery_id TEXT NOT NULL,
+  level INTEGER NOT NULL DEFAULT 1,
+  experience INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (character_id, mastery_id)
+);
+
+CREATE TABLE IF NOT EXISTS inventory_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  character_id INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+  item_id TEXT NOT NULL,
+  quantity INTEGER NOT NULL,
+  slot TEXT,
+  equipped INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(character_id, item_id, slot)
+);
+
+CREATE TABLE IF NOT EXISTS hotbars (
+  character_id INTEGER PRIMARY KEY REFERENCES characters(id) ON DELETE CASCADE,
+  skill_slots TEXT NOT NULL,
+  item_slots TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS quest_progress (
+  character_id INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+  quest_id TEXT NOT NULL,
+  status TEXT NOT NULL,
+  progress_json TEXT NOT NULL,
+  PRIMARY KEY(character_id, quest_id)
+);
+
+CREATE TABLE IF NOT EXISTS world_state (
+  character_id INTEGER PRIMARY KEY REFERENCES characters(id) ON DELETE CASCADE,
+  zone_id TEXT NOT NULL,
+  x INTEGER NOT NULL,
+  y INTEGER NOT NULL,
+  saved_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
