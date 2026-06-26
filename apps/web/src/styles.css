@@ -270,7 +270,9 @@ select {
   }
 }
 .game-shell {
+  height: 100vh;
   min-height: 100vh;
+  overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr auto;
   background: #101a17;
@@ -326,7 +328,7 @@ select {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: 0;
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(94, 126, 73, 0.62) 0 48%, rgba(41, 83, 55, 0.7) 48% 100%),
@@ -456,12 +458,23 @@ select {
     flex-direction: column;
   }
 
+  .panel-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .panel-actions .ghost-button {
+    min-width: 0;
+    padding: 0 8px;
+  }
+
   .hotbars {
     justify-items: stretch;
   }
 
   .game-host {
-    min-height: 360px;
+    min-height: 0;
   }
 }
 .action-message {
