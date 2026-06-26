@@ -38,7 +38,7 @@ export function App() {
   }
 
   if (selectedCharacter) {
-    return <GameScreen character={selectedCharacter} />;
+    return <GameScreen character={selectedCharacter} token={token} onCharacterUpdate={setSelectedCharacter} />;
   }
 
   if (screen === 'create') {

@@ -464,3 +464,46 @@ select {
     min-height: 360px;
   }
 }
+.action-message {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(520px, calc(100% - 32px));
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid rgba(232, 190, 106, 0.24);
+  border-radius: 8px;
+  color: #f7ead2;
+  background: rgba(18, 25, 23, 0.88);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.action-message strong {
+  color: #e7b65f;
+  text-transform: capitalize;
+}
+
+.action-message span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.craft-panel {
+  top: auto;
+  bottom: 16px;
+}
+
+.craft-panel .primary-button {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .action-message {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+}

@@ -32,6 +32,11 @@ export class InventoryRepository {
     return true;
   }
 
+
+  quantity(characterId: number, itemId: string): number {
+    const row = this.db.prepare('SELECT COALESCE(SUM(quantity), 0) AS quantity FROM inventory_items WHERE character_id = ? AND item_id = ?').get(characterId, itemId) as { quantity: number } | undefined;
+    return row?.quantity ?? 0;
+  }
   setQuantity(characterId: number, itemId: string, quantity: number): void {
     if (quantity <= 0) {
       this.db.prepare('DELETE FROM inventory_items WHERE character_id = ? AND item_id = ?').run(characterId, itemId);

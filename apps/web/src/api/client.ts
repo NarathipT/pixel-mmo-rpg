@@ -21,6 +21,12 @@ export type CharacterState = {
   masteries: { id: string; level: number; experience: number }[];
 };
 
+export type ProgressionResult = {
+  character: CharacterState;
+  mastery?: { id: string; level: number; experience: number } | null;
+  quest?: { id: number; questId: string; status: string; progress: Record<string, number> } | null;
+};
+
 async function request<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...options,
@@ -50,11 +56,11 @@ export const apiClient = {
   gainMastery: (token: string, characterId: number, actionId: string, amount: number) =>
     request<{ mastery: { id: string; level: number; experience: number } }>(`/characters/${characterId}/progression/mastery`, { method: 'POST', body: JSON.stringify({ actionId, amount }) }, token),
   gatherResource: (token: string, characterId: number, nodeId: string, actionId: string) =>
-    request<CharacterState>(`/characters/${characterId}/progression/gather`, { method: 'POST', body: JSON.stringify({ nodeId, actionId }) }, token),
+    request<ProgressionResult>(`/characters/${characterId}/progression/gather`, { method: 'POST', body: JSON.stringify({ nodeId, actionId }) }, token),
   craftRecipe: (token: string, characterId: number, recipeId: string) =>
-    request<CharacterState>(`/characters/${characterId}/progression/craft`, { method: 'POST', body: JSON.stringify({ recipeId }) }, token),
+    request<ProgressionResult>(`/characters/${characterId}/progression/craft`, { method: 'POST', body: JSON.stringify({ recipeId }) }, token),
   defeatMonster: (token: string, characterId: number, monsterId: string, usedSkillId: string) =>
-    request<CharacterState>(`/characters/${characterId}/progression/defeat-monster`, { method: 'POST', body: JSON.stringify({ monsterId, usedSkillId }) }, token),
+    request<ProgressionResult>(`/characters/${characterId}/progression/defeat-monster`, { method: 'POST', body: JSON.stringify({ monsterId, usedSkillId }) }, token),
   updateInventory: (token: string, characterId: number, itemId: string, quantity: number) =>
     request<CharacterState>(`/characters/${characterId}/inventory`, { method: 'POST', body: JSON.stringify({ itemId, quantity }) }, token),
   saveHotbars: (token: string, characterId: number, skillSlots: (string | null)[], itemSlots: (string | null)[]) =>
