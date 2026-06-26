@@ -1,0 +1,271 @@
+:root {
+  color: #f4ead7;
+  background: #14241f;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(42, 82, 55, 0.65), transparent 45%),
+    linear-gradient(315deg, rgba(130, 87, 39, 0.48), transparent 45%),
+    #14241f;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.auth-shell,
+.select-shell,
+.game-placeholder {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.auth-panel,
+.select-panel,
+.creation-shell,
+.game-placeholder section {
+  width: min(920px, 100%);
+  border: 1px solid rgba(232, 190, 106, 0.28);
+  border-radius: 8px;
+  background: rgba(24, 32, 29, 0.92);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+}
+
+.auth-panel {
+  max-width: 460px;
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+}
+
+.creation-shell,
+.select-panel {
+  margin: 32px auto;
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+}
+
+.creation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ui-kicker {
+  color: #e5b55f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-top: 6px;
+  color: #fff7e8;
+  font-size: 2rem;
+  line-height: 1.12;
+}
+
+h2 {
+  color: #fff7e8;
+  font-size: 1rem;
+}
+
+.muted {
+  margin-top: 8px;
+  color: #b9c9b7;
+  line-height: 1.5;
+}
+
+.error-text {
+  color: #ffb4a8;
+  font-weight: 700;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.segmented button,
+.ghost-button,
+.primary-button,
+.preset-card,
+.character-row,
+.stepper button {
+  border: 1px solid rgba(232, 190, 106, 0.25);
+  border-radius: 8px;
+  color: #f7ead2;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.segmented button,
+.ghost-button,
+.primary-button {
+  min-height: 42px;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.segmented button.active,
+.primary-button,
+.preset-card.active {
+  color: #24170a;
+  background: #e7b65f;
+  border-color: #f2cf86;
+}
+
+.stack-form,
+.field-line {
+  display: grid;
+  gap: 8px;
+}
+
+.stack-form {
+  gap: 16px;
+}
+
+label {
+  color: #d8e2cf;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(232, 190, 106, 0.22);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #fff7e8;
+  background: rgba(6, 12, 10, 0.56);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.preset-card,
+.character-row {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  text-align: left;
+}
+
+.preset-card span,
+.character-row span {
+  color: #c4d1bd;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.stat-board {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-board-header,
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-row {
+  min-height: 44px;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 36px 44px 36px;
+  align-items: center;
+  text-align: center;
+}
+
+.stepper button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-weight: 900;
+}
+
+.character-list {
+  display: grid;
+  gap: 10px;
+}
+
+.game-placeholder section {
+  padding: 28px;
+}
+
+@media (max-width: 760px) {
+  .auth-shell,
+  .select-shell,
+  .game-placeholder {
+    padding: 16px;
+  }
+
+  .creation-shell,
+  .select-panel,
+  .auth-panel {
+    padding: 20px;
+  }
+
+  .creation-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+  }
+}
