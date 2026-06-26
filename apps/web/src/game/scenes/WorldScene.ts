@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { applyPlayerMovement, createMovementKeys } from '../systems/inputSystem';
 import { RESOURCE_ACTIONS } from '../systems/resourceSystem';
+import { shouldPeriodicSave } from '../systems/saveSystem';
 
 export type WorldSceneCallbacks = {
   onTargetChange?: (targetName: string | null) => void;
@@ -8,6 +9,7 @@ export type WorldSceneCallbacks = {
   onGather?: (nodeId: string, actionId: string) => void;
   onMonsterDefeat?: (monsterId: string, usedSkillId: string) => void;
   onCraftRequest?: () => void;
+  onPositionSave?: (zoneId: string, x: number, y: number) => void;
 };
 
 type ResourceSprite = Phaser.GameObjects.Image & { nodeId?: string; actionId?: string };
@@ -19,6 +21,7 @@ export class WorldScene extends Phaser.Scene {
   private currentZone = 'village-hub';
   private resources: ResourceSprite[] = [];
   private cookStation?: Phaser.GameObjects.Image;
+  private lastSaveAt = 0;
 
   constructor(private readonly callbacks: WorldSceneCallbacks = {}) {
     super('WorldScene');
@@ -39,6 +42,7 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, 1600, 900);
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12);
     this.cameras.main.setZoom(1.2);
+    this.requestPositionSave();
   }
 
   update() {
@@ -48,10 +52,20 @@ export class WorldScene extends Phaser.Scene {
     if (zone !== this.currentZone) {
       this.currentZone = zone;
       this.callbacks.onZoneChange?.(zone);
+      this.requestPositionSave();
+    }
+    if (shouldPeriodicSave(this.time.now, this.lastSaveAt)) {
+      this.requestPositionSave();
     }
     if (this.interactKey && Phaser.Input.Keyboard.JustDown(this.interactKey)) {
       this.interactNearby();
     }
+  }
+
+  private requestPositionSave() {
+    if (!this.player) return;
+    this.lastSaveAt = this.time.now;
+    this.callbacks.onPositionSave?.(this.currentZone, Math.round(this.player.x), Math.round(this.player.y));
   }
 
   private interactNearby() {

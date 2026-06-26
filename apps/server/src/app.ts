@@ -10,6 +10,7 @@ export function createApp(db: GameDb) {
   const app = express();
   app.use(cors());
   app.use(express.json());
+  app.get('/api/health', (_req, res) => res.json({ ok: true }));
   app.use('/api/auth', authRoutes(db));
   app.use('/api/characters', progressionRoutes(db));
   app.use('/api/characters', characterRoutes(db));

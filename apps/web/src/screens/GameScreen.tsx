@@ -5,6 +5,7 @@ import { Hotbars } from '../components/Hotbars';
 import { Hud } from '../components/Hud';
 import { InventoryPanel } from '../components/InventoryPanel';
 import { GameHost } from '../game/GameHost';
+import type { SaveStatus } from '../game/systems/saveSystem';
 
 type GameScreenProps = {
   character: CharacterState;
@@ -22,6 +23,7 @@ export function GameScreen({ character, token, onCharacterUpdate }: GameScreenPr
   const [zoneId, setZoneId] = useState(character.currentZone);
   const [message, setMessage] = useState('Ready');
   const [busy, setBusy] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('saved');
 
   const runProgression = useCallback(
     async (action: () => Promise<{ character: CharacterState }>, successMessage: string) => {
@@ -55,6 +57,20 @@ export function GameScreen({ character, token, onCharacterUpdate }: GameScreenPr
     [character.id, runProgression, token]
   );
 
+  const handlePositionSave = useCallback(
+    async (nextZoneId: string, x: number, y: number) => {
+      setSaveStatus('saving');
+      try {
+        const saved = await apiClient.savePosition(token, character.id, nextZoneId, x, y);
+        onCharacterUpdate(saved);
+        setSaveStatus('saved');
+      } catch {
+        setSaveStatus('save failed');
+      }
+    },
+    [character.id, onCharacterUpdate, token]
+  );
+
   const handleCraftPotion = () => {
     void runProgression(() => apiClient.craftRecipe(token, character.id, 'minor-potion'), 'Minor Potion crafted');
   };
@@ -64,7 +80,7 @@ export function GameScreen({ character, token, onCharacterUpdate }: GameScreenPr
 
   return (
     <main className="game-shell">
-      <Hud character={character} targetName={targetName} saveStatus={busy ? 'saving' : 'saved'} />
+      <Hud character={character} targetName={targetName} saveStatus={saveStatus} />
       <div className="game-body">
         <GameHost
           onTargetChange={setTargetName}
@@ -75,6 +91,9 @@ export function GameScreen({ character, token, onCharacterUpdate }: GameScreenPr
           onGather={handleGather}
           onMonsterDefeat={handleMonsterDefeat}
           onCraftRequest={() => setPanel('craft')}
+          onPositionSave={(nextZoneId, x, y) => {
+            void handlePositionSave(nextZoneId, x, y);
+          }}
         />
         <div className="action-message" role="status">
           <strong>{zoneId.replace(/-/g, ' ')}</strong>
